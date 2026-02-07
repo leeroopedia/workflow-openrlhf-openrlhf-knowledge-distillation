@@ -1,0 +1,24 @@
+# Experiment: Distill Llama-3-70B-Instruct → Llama-3-8B-Instruct
+# ================================================================
+# Uses CPU offloading for the 70B teacher model to fit on 8×A100 80GB.
+
+student_model: "meta-llama/Meta-Llama-3-8B-Instruct"
+teacher_model: "meta-llama/Meta-Llama-3-70B-Instruct"
+
+dataset: "Open-Orca/OpenOrca"
+input_key: "question"
+output_key: "response"
+max_samples: 500000
+max_len: 2048
+
+kd_coef: 0.4
+learning_rate: 5.0e-6
+max_epochs: 1
+train_batch_size: 256
+micro_train_batch_size: 2
+
+zero_stage: 3
+teacher_offload: true
+gradient_checkpointing: true
+
+save_path: "./checkpoint/llama3-8b-kd"
